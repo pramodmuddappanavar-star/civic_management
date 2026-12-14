@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: radial-gradient(circle at 50% 0%, #0d2654 0%, #051026 55%, #030917 100%);
+    min-height: 100vh;
+  }
+}
+
+.glass-panel {
+  background: linear-gradient(145deg, rgba(14, 34, 72, 0.72), rgba(7, 19, 44, 0.84));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  box-shadow: 0 12px 36px rgba(2, 8, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-card-hover {
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.glass-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(34, 211, 238, 0.55);
+  box-shadow: 0 14px 36px rgba(0, 212, 255, 0.18);
+}
+
+.hud-corner {
+  position: relative;
+}
+.hud-corner::before,
+.hud-corner::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: rgba(34, 211, 238, 0.7);
+  pointer-events: none;
+}
+.hud-corner::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+  border-top-left-radius: 6px;
+}
+.hud-corner::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+  border-bottom-right-radius: 6px;
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #051026;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e3a6d;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00d4ff;
+}
+
+/* Leaflet dark styling adjustments */
+.leaflet-container {
+  background: #06152e;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: rgba(8, 22, 51, 0.96);
+  color: #f8fafc;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  backdrop-filter: blur(12px);
+}
