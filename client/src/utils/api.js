@@ -1,3 +1,5 @@
+import { handleStaticFallback } from './staticFallback';
+
 const TOKEN_KEY = 'ka_civicconnect_token';
 
 export function getToken() {
@@ -28,20 +30,32 @@ export async function apiRequest(path, options = {}) {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const res = await fetch(path, {
-    ...options,
-    headers
-  });
+  try {
+    const res = await fetch(path, {
+      ...options,
+      headers
+    });
 
-  const contentType = res.headers.get('content-type') || '';
-  if (contentType.includes('text/csv')) {
-    if (!res.ok) throw new Error('Failed to export CSV report.');
-    return res.text();
-  }
+    const contentType = res.headers.get('content-type') || '';
+    if (contentType.includes('text/csv')) {
+      if (!res.ok) throw new Error('Failed to export CSV report.');
+      return res.text();
+    }
 
-  const data = contentType.includes('application/json') ? await res.json() : null;
-  if (!res.ok) {
-    throw new Error(data?.error || `Request failed (${res.status})`);
+    // On static hosts (like GitHub Pages), /api/* returns HTML 404 instead of JSON
+    if (!contentType.includes('application/json')) {
+      return await handleStaticFallback(path, options, token);
+    }
+
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data?.error || `Request failed (${res.status})`);
+    }
+    return data;
+  } catch (err) {
+    if (err instanceof TypeError || String(err.message).includes('Failed to fetch')) {
+      return await handleStaticFallback(path, options, token);
+    }
+    throw err;
   }
-  return data;
 }
